@@ -1,0 +1,115 @@
+:root { /*/ DETTE SEGGMENT VAR ANBEFALET AF AI OG GAV GOD MENING At implementere*/
+    --orange: #FF642D; /* knap, logo, pil */
+    --creme: #F7F0E5; /* baggrund */
+    --tekst: #2B2118; /* mørk brun tekst */
+    --tekst-lys: #7A7267; /* menulinks, dæmpet tekst */
+    --sand: #E2D8CC; /* kanter og DA/EN-pillen */
+}
+
+body {
+    background-color: var(--creme); /*/baggrunds farve /*/
+    color: var(--tekst); /*/tekst farve hentet fra .root/*/
+    margin: 0; /*/Fjerner de overskydene marginer/*/
+    min-height: 100vh; /*/Viewport = højden på det synlige på siden vh=%mæssig visning = 100 = hele siden/*/
+    display: flex;
+    flex-direction: column; /*/Skyder flexboxens retning ned ad istedet for hen /*/
+    font-family: "DM Sans", sans-serif;
+
+}
+
+.button {
+    font-family: inherit; /* inherit font fra forældre*/
+}
+
+.text-center {
+    text-align: center; /*/ centrere tekst /*/
+}
+
+.hero {
+    display: flex; /*/slår flexbox til /*/
+    flex-direction: column; /*/laver rækkerne ned ad fordi column er valgt/*/
+    justify-content: center; /*/ centrerer børnene lodret (fordi vi bruger coulumn) x/*/
+    flex-grow: 1; /* får .hero til at fylde den plads i body, der er tilbage efter headeren */
+    align-items: center;   /*/ centrere tingene side til side /*/
+}
+
+.menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /*/centrer content/*/
+    list-style: none; /*/fjerne prikkerne fra vores <li> tags/*/
+    gap: 28px; /*/afstand mellem menu punkterne  /*/
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--tekst-lys);
+}
+
+.site-header {
+    display: flex;
+    justify-content: end; /*/skubber alle børn til højre (nav, da, en, button)/*/
+    align-items: center; /*/flugter børnene lodret på midten /*/
+    gap: 24px; /*/afstand /*/
+    padding: 24px 40px; /*/Placerer menuen lækkert med luft (fået hjælp af ai til at få det til at se præcis ud som jeg ville) /*/
+}
+
+.pill {
+    background-color: var(--orange); /*/farve på knappen/*/
+    cursor: pointer; /*/mus hover effekt = pointer /*/
+    padding: 12px 24px; /*/luft i knappen, gør det til en firkant først.  /*/
+    color: white; /*/tekst farve /*/
+    border: none; /*/fjerner den grimme ramme om knappen/*/
+    border-radius: 72px; /*/fjerner kanterne og gør den pillet /*/
+}
+
+h1 {
+    font-family: Caveat, cursive;   /*/font valg og sættelse /*/
+    color: var(--tekst);
+}
+.lang {               /*/ baggrundsformen for slide funktionen /*/
+    display: flex;
+    background-color: var(--sand);
+    border-radius: 72px; /*/fjerner kanterne og gør den pillet /*/
+    padding: 4px;
+}
+.slide-button {
+    background: transparent; /*/Gør knapperne gennemsigtige så den passer ind i med vores baggrund /*/
+    border-radius: 72px; /*/fjerner kanterne og gør den pillet /*/
+    cursor: pointer;
+    border: none;  /*/fjerner kanterne fra knapperne/*/
+}
+.aktiv {
+    background-color: white;
+}
+.hero-logo{
+    width: 320px;                     /*/ sætter en størrelse for loget /*/
+    mix-blend-mode: multiply;       /*/blender loget ind med resten af hjemmesiden/*/
+}
+.search {
+    display: flex;
+    align-items: center; 
+    background-color: white;
+    border-radius: 72px;
+    padding: 6px 6px 6px 20px;        /*/ padding som går med uret, top, højre, bund, venstre./*/
+    width: 100%;
+    max-width: 600px;
+}
+.search input {
+    background-color: white;
+    outline: none;
+    flex-grow: 1;
+    font: inherit;
+    font-size: 16px;
+    border: none;
+}
+.search button {
+    border-radius: 50%;  /*/ det gør en propotionel firkant til en cirkel /*/
+    width: 44px;    /*/44 px har vi fundet frem til igennem AI - at skulle være bedste løsninger til apple produkter/*/
+    height: 44px;   /*/44 px har vi fundet frem til igennem AI - at skulle være bedste løsninger til apple produkter/*/
+    border: none;
+    background-color: var(--orange);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
