@@ -2,7 +2,7 @@
 // arrayet med alle de fun facts vi vil sige:
 const fact = [
     {
-        title:"BMO  i ordbogen",
+        title:"BMO i ordbogen WHAT!",
         tekst:"Danskerne har taget bolle med ost så seriøst, at forkortelsen BMO har fået sin egen plads i Den Danske Ordbog"
     },
     {
@@ -10,7 +10,7 @@ const fact = [
         tekst:"Under nedlukningerne i 2020–2022 blev BMO en kæmpe trend. Danskerne stod i kø foran bagerier i længde vis. Siden da har traditionen holdt ved. "
     },
     {
-        title:"En ost blev næsten offer for sin egen succes",
+        title:"Udbud og efterspørgelse",
         tekst:"Gammel Knas blev så populær blandt danske bagerier, at efterspørgslen på den lagrede ost skabte problemer med at følge med produktionen.\n"
     },
     {
