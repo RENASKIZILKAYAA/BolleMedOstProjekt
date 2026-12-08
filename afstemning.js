@@ -13,8 +13,32 @@ const knap1 = sted1.querySelector("button");
 const knap2 = sted2.querySelector("button");
 
 
-// vi laver en let til stemmerne som kan ændres hver gang nogen stemmer, men vi adder også localstroge så man altid kan se
-// hvor mange stemmer vi er på når siden loader;
+// Her henter vi titlerne på de 2 steder
+const overskrift1 = sted1.querySelector("h2");
+const overskrift2 = sted2.querySelector("h2");
+
+
+// Her henter vi dataren fra vores backend
+
+fetch("http://localhost:3000/api/afstemning")
+    .then(response => response.json())
+    .then(data => {
+
+        // - Hent navne fra sted1 i backend, og vis det som den første overskrift
+        // - Hent navne fra sted2 i backend, og vis det som den anden overskrift
+        overskrift1.textContent = data[0].sted1;
+        overskrift2.textContent = data[0].sted2;
+    });
+
+
+// Det vi gøre nu er at vi  skal få et click på afstemnings knappen til at sende den rigtige stemme til POST i sql
+
+
+
+
+
+
+
 let stemmer1 = Number(localStorage.getItem("stemmer1")) || 0;
 let stemmer2 = Number(localStorage.getItem("stemmer2")) || 0;
 // jeg laver functionen der opdatere stemmerne
@@ -77,6 +101,7 @@ if (harStemt === "ja") {
 // så hvis brugeren  ikke har trykket på knappen før så må de gerne trykke på knappen også vil koden køre
 
 
+// Vi skal forsikre os om at hver gang der kommer nye steder vi kan afstemme om at folk kan gå ind og stemme igen:
 
 
 
