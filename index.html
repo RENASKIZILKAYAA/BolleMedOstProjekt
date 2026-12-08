@@ -11,7 +11,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="stylesheet" href="css/styles.css">
-    <title>Bolle med ost</title>
+        <script src="js/index.js" defer></script>  <!-- defer lader html læses først. js kører efter brugt ai til det -->
+        <title>Bolle med ost</title>
 
 </head>
 
@@ -24,7 +25,7 @@
         <ul class="menu">
             <li><a href="#">Hjem</a></li>
             <li><a href="#">Anmeldelser</a></li>
-            <li><a href="#">Bollemap</a></li>
+            <li><a href="#">Bollekompasset</a></li>
             <li><a href="#">Bollebasen</a></li>
             <li><a href="#">Fremtiden</a></li>
 
@@ -47,6 +48,7 @@
            aria-label="Søg efter boller"> <!-- Felt man kan søge i, placeholder giver en forslået tekst, arialabel er til skærmoplæsning -->
         <button type="submit">→</button>
     </form>
+    <ul class="resultater"></ul>
 
 
 
