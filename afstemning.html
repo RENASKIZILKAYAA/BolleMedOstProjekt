@@ -7,9 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BMO afstemning</title>
 </head>
-
+<link rel="stylesheet" href="afstemmning.css">
 <body>
-
 <main class="afstemning">
 
   <h1>Vær med til at bestemme vores næste besøg</h1>
@@ -30,11 +29,22 @@
 
   </section>
 
-  <section class="resultater">
+  <section class="resultater" hidden>
     <h2>Resultater</h2>
-    <p>Sted 1: <span id="resultat1">0</span> %</p>
-    <p>Sted 2: <span id="resultat2">0</span> %</p>
-    <p>Antal stemmer: <span id="antalStemmer">0</span></p>
+
+    <div class="resultat">
+      <p>Sted 1: <span id="resultat1">0</span>%</p>
+      <div class="resultat-bar">
+        <div class="resultat-fill" id="bar1"></div>
+      </div>
+    </div>
+
+    <div class="resultat">
+      <p>Sted 2: <span id="resultat2">0</span>%</p>
+      <div class="resultat-bar">
+        <div class="resultat-fill" id="bar2"></div>
+      </div>
+    </div>
   </section>
 
 </main>

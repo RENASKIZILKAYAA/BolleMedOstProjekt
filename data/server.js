@@ -71,14 +71,35 @@ app.get("/api/afstemning", (req, res) => {
 })
 
 // For at kunne vise brugen hvor mange procent der har stemt på hvad skal vi først se om en bruger har stemt eller ej
-// Derfor laver vi et get endpoint til browseren
+// Derfor laver vi et get endpoint til voresback end
 
-app.get("/api/harJegStemt/afstemningsId", (req, res) => {
+app.get("/api/harJegStemt/:afstemningsId", (req, res) => {
 
+    const afstemningsId = req.params.afstemningsId;
+    // Her opretter vi en variabel, der gemmer afstemningens ID fra url-parameteren.
 
+    db.query("SELECT * FROM poll_votes WHERE poll_id = ? AND voter_id = ?", [afstemningsId, req.voterId],
+        // Her kigger vi i vores database og ser om en række findes der inde.
+        // Arrayt er nu lig med ? tegne og derfor vil browseren undersøge om disse nu findes i databasen.
+
+        (err,results) => {
+            const harStemt = results.length > 0;
+            res.json({harStemt})
+    }
+    // Her der siger vi at brugren har stemt hvis resultates længde er støre end nul fordi hvis de har stemt
+        // Har de fået tildelt et id, også spøger vi koden om at sende det tilbage i json
+
+    )
 });
 
+// Nu skal vi hente de stemmer vi har fået, beregne dem og lave dem til en procentdel:
 
+app.get("/api/resultater/:afstemningsId", (req, res) => {
+    const afstemningsId = req.params.afstemningsId;
+    db.query("SELECT valg, COUNT(*) FROM poll_votes WHERE poll_id = ?  GROUP BY valg", [afstemningsId],     (err, results) => {
+        res.json(results);
+    })
+});
 
 // Her skal vi have vores backend til at modtage vores stemmer fra frontend og sætte dem ind i SQL
 app.post("/api/stemmen", (req, res) => {
