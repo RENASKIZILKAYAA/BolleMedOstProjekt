@@ -18,26 +18,67 @@ const overskrift1 = sted1.querySelector("h2");
 const overskrift2 = sted2.querySelector("h2");
 
 
-// Her henter vi dataren fra vores backend
+// Her henter vi dataren fra vores backend. Vi har brugt AI til at hjælpe os med cookies delen af koden
 
-fetch("http://localhost:3000/api/afstemning")
+fetch("http://localhost:3000/api/afstemning",{
+    credentials: "include"
+})
     .then(response => response.json())
     .then(data => {
 
-        // - Hent navne fra sted1 i backend, og vis det som den første overskrift
-        // - Hent navne fra sted2 i backend, og vis det som den anden overskrift
+        const pollId = data[0].id;
         overskrift1.textContent = data[0].sted1;
+        knap1.addEventListener("click",function () {
+            fetch("http://localhost:3000/api/stemmen",{
+                // Her fra og ned har vi fået hjælp af AI
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    poll_id: pollId,
+                    valg: data[0].sted1
+                }),
+
+            }).then(response => {
+                    if (response.ok) {
+                        alert("Tak for din stemme!");
+                    } else {
+                alert("Din stemme kunne ikke gemmes.");
+            }
+                })
+        });
         overskrift2.textContent = data[0].sted2;
+        knap2.addEventListener("click",function () {
+            fetch("http://localhost:3000/api/stemmen",{
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    poll_id: pollId,
+                    valg: data[0].sted2
+                }),
+            }).then(response => {
+                        if (response.ok) {
+                            alert("Tak for din stemme!");
+                        } else {
+                            alert("Din stemme kunne ikke gemmes.");
+                        }
+            })
+        });
+// Henter den nyeste afstemning fra backend, gemmer afstemningens ID og viser de to steder i HTML.
     });
 
 
-// Det vi gøre nu er at vi  skal få et click på afstemnings knappen til at sende den rigtige stemme til POST i sql
 
 
 
 
-
-
+/*
+// slet hele vejen ned:
 
 let stemmer1 = Number(localStorage.getItem("stemmer1")) || 0;
 let stemmer2 = Number(localStorage.getItem("stemmer2")) || 0;
@@ -102,6 +143,5 @@ if (harStemt === "ja") {
 
 
 // Vi skal forsikre os om at hver gang der kommer nye steder vi kan afstemme om at folk kan gå ind og stemme igen:
-
-
+ */
 

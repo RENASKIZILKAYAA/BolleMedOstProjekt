@@ -3,11 +3,44 @@
 const express = require("express");
 const mysql = require("mysql2");
 const cors = require("cors");
+const crypto = require("crypto");
+const cookieParser = require("cookie-parser");
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: true,
+    credentials: true
+}));
+
 app.use(express.json());
+app.use(cookieParser());
+
+// Nu skal vi til at bygge den del hvor den person ikke kan stemme flere gange.
+// Siden det her ikke er noget vi sådan rigtigt er blevet undervist i eller kender til
+// Har vi undersøgt emnet og fået hjælp af AI til at opsætte denne del:
+
+app.use((req, res, next) => {
+
+    let voterId = req.cookies.voterId;
+
+    if (!voterId) {
+        voterId = crypto.randomUUID();
+
+        res.cookie("voterId", voterId, {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: false,
+            maxAge: 365 * 24 * 60 * 60 * 1000
+        });
+    }
+
+    req.voterId = voterId;
+
+    next();
+});
+
+
 
 const db = mysql.createConnection({
     host: process.env.DB_HOST,
@@ -18,11 +51,11 @@ const db = mysql.createConnection({
 
 db.connect((err) => {
     if (err) {
-        console.error("MySQL connection failed:", err);
+        console.error(" connection Virker ikke", err);
         return;
     }
 
-    console.log("Connected to MySQL!");
+    console.log("Connected virker");
 });
 
 
@@ -30,20 +63,30 @@ db.connect((err) => {
 
 app.get("/api/afstemning", (req, res) => {
     // nu laver jeg min forspøgelse till sql
-    db.query("SELECT * FROM polls",(err, results) => {
+    db.query("SELECT * FROM polls ORDER BY id DESC LIMIT 1",(err, results) => {
         res.json(results);
 
     })
 
 })
 
+// For at kunne vise brugen hvor mange procent der har stemt på hvad skal vi først se om en bruger har stemt eller ej
+// Derfor laver vi et get endpoint til browseren
+
+app.get("/api/harJegStemt/afstemningsId", (req, res) => {
+
+
+});
+
+
+
 // Her skal vi have vores backend til at modtage vores stemmer fra frontend og sætte dem ind i SQL
 app.post("/api/stemmen", (req, res) => {
-    const { poll_id, valg, voter_id } = req.body;
+    const { poll_id, valg} = req.body;
     db.query(
 
         "INSERT INTO poll_votes (poll_id, valg, voter_id) " +
-        "VALUES (?,?,?)", [poll_id,valg, voter_id],(err, result) => {
+        "VALUES (?,?,?)", [poll_id,valg, req.voterId],(err, result) => {
             if(err){
                 console.log(err)
             } else{
@@ -53,6 +96,8 @@ app.post("/api/stemmen", (req, res) => {
         });
 
 });
+
+
 
 
 const PORT = process.env.PORT || 3000;
