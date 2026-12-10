@@ -1,0 +1,298 @@
+body {
+  margin: 0;
+  font-family: "DM Sans", Arial, sans-serif;
+  color: #2B1D14;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+/* håndskriften til overskrifter */
+h1, h2, .forklaring-titel, .lag-overskrift, .stor-karakter {
+  font-family: "Caveat Brush", cursive;
+  font-weight: normal;
+}
+
+input, button {
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.skjult {
+  display: none;
+}
+
+.lille-tekst, .bydel, .lag-antal {
+  font-size: 13px;
+  color: #6B5A4C;
+}
+
+/* toppen er bare orange med mørk tekst */
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 70px;
+  padding: 0 20px;
+  background-color: #FF642E;
+}
+
+/* hvid ring så logoet ikke forsvinder i det orange */
+header img {
+  width: 46px;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+h1 {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.undertitel {
+  font-size: 14px;
+}
+
+.fakta {
+  margin-left: auto;
+  text-align: right;
+  font-size: 14px;
+}
+
+/* en knap der ligner et link */
+.bedste {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2B1D14;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* panel til venstre og kort til højre */
+main {
+  display: flex;
+  height: calc(100vh - 70px);
+}
+
+#side {
+  width: 340px;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #F7F1E5;
+}
+
+#kort {
+  flex: 1;
+}
+
+/* søgning */
+label {
+  font-weight: bold;
+}
+
+.soeg-raekke {
+  display: flex;
+  margin-top: 8px;
+}
+
+#soeg {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #2B1D14;
+  border-right: none;
+}
+
+#soegKnap, .find-vej {
+  padding: 10px 16px;
+  border: none;
+  background-color: #2B1D14;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* forklaringen */
+.forklaring {
+  margin-top: 28px;
+}
+
+.forklaring-titel {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.skala {
+  display: flex;
+  text-align: center;
+  font-size: 12px;
+}
+
+.del {
+  flex: 1;
+}
+
+.del img {
+  width: 32px;
+}
+
+/* listen */
+.lag-overskrift {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 28px 0 4px;
+  font-size: 26px;
+}
+
+.lag-antal {
+  margin-left: auto;
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* en tynd streg mellem hvert sted */
+li {
+  border-bottom: 1px solid #e3d8c3;
+}
+
+li button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+li button:hover .navn {
+  text-decoration: underline;
+}
+
+.liste-ikon {
+  width: 20px;
+}
+
+.tekst {
+  flex: 1;
+}
+
+.bydel {
+  display: block;
+}
+
+.karakter {
+  font-weight: bold;
+}
+
+/* anmeldelsen */
+#anmeldelse {
+  margin-top: 24px;
+}
+
+.knap {
+  margin-bottom: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+h2 {
+  font-size: 36px;
+}
+
+.kategori-maerke {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-weight: bold;
+}
+
+.kategori-maerke img {
+  width: 24px;
+}
+
+.stor-karakter {
+  font-size: 52px;
+  color: #FF642E;
+}
+
+.ud-af {
+  font-size: 22px;
+  color: #6B5A4C;
+}
+
+/* søjlerne */
+.delkarakterer {
+  margin: 16px 0;
+}
+
+.del-raekke {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.del-raekke span {
+  width: 45px;
+}
+
+.bag-soejle {
+  flex: 1;
+  height: 8px;
+  background-color: #e3d8c3;
+}
+
+.soejle {
+  height: 8px;
+  background-color: #FF642E;
+}
+
+.find-vej {
+  display: block;
+  margin-bottom: 20px;
+  text-align: center;
+  text-decoration: none;
+}
+
+#stedTekst p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+/* Til mobil */
+@media (max-width: 700px) {
+  main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  #kort {
+    height: 320px;
+    flex: none;
+  }
+
+  #side {
+    width: auto;
+    order: 2;
+  }
+
+  .undertitel, .fakta {
+    display: none;
+  }
+}
