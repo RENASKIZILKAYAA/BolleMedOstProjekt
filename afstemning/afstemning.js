@@ -1,4 +1,3 @@
-
 // Vi tager fat i resultalt og afstemnings feltet i htmlen
 const resultat1 = document.getElementById("resultat1");
 const resultat2 = document.getElementById("resultat2");
