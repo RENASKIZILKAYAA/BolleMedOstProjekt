@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <!-- gør at siden passer til mobilen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bollemap</title>
+  <!-- leaflet er det vi laver kortet med -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <!-- de to skrifter som bmo bruger -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=DM+Sans:wght@400;700&display=swap">
+  <!-- vores egen css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- toppen med logo, titel og tal -->
+  <header>
+    <img src="logo.png" alt="Bolle med Ost logo">
+    <div>
+      <h1>Bollemap</h1>
+      <p>Vi har spist os igennem byen, så du ikke behøver</p>
+    </div>
+    <!-- lidt fakta om bmo's anmeldelser -->
+    <div class="fakta">
+      <p class="klistermaerke">108 boller smagt</p>
+      <p class="klistermaerke">29 fik 5 eller mere</p>
+      <p class="klistermaerke">Bedst: Juno the Bakery 5,7</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- venstre side med søgning, forklaring og liste -->
+    <section id="side">
+      <!-- søgefeltet -->
+      <input type="text" id="soeg" placeholder="Søg efter et bageri">
+
+      <!-- forklaring til hvad ikonerne betyder -->
+      <h3>Sådan læser du kortet</h3>
+      <div class="forklaring">
+        <p><img src="højt%20vurderet.png" alt=""> <b>5-6</b> Højt vurderet</p>
+        <p><img src="anbefalet.png" alt=""> <b>4-5</b> Anbefalet</p>
+        <p><img src="ok.png" alt=""> <b>3-4</b> Okay</p>
+        <p><img src="ikke%20anbefalet.png" alt=""> <b>under 3</b> Ikke anbefalet</p>
+        <p><img src="lukket.png" alt=""> <b>Lukket</b></p>
+      </div>
+
+      <!-- anmeldelsen som er skjult til man klikker på et sted -->
+      <article id="anmeldelse" class="skjult">
+        <button id="luk">← Tilbage</button>
+        <h2 id="stedNavn"></h2>
+        <p id="stedKarakter"></p>
+        <p id="stedTekst"></p>
+      </article>
+
+      <!-- listen med alle stederne bliver lavet i script.js -->
+      <div id="liste"></div>
+    </section>
+
+    <!-- her kommer kortet -->
+    <div id="kort"></div>
+  </main>
+
+  <!-- leaflet skal loades før vores egne filer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <!-- alle stederne fra bmo -->
+  <script src="data.js"></script>
+  <!-- vores egen javascript -->
+  <script src="script.js"></script>
+</body>
+</html>
