@@ -1,0 +1,63 @@
+/* henter de to skrifter som bolle med ost bruger fra google fonts */
+@import url("https://fonts.googleapis.com/css2?family=Caveat+Brush&family=DM+Sans:wght@400;700&display=swap");
+
+/* hele siden creme baggrund og DM Sans til almindelig tekst */
+body {
+    background-color: #F7F1E5;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* holder indholdet i midten så det ikke bliver for bredt på store skærme */
+.afstemning {
+    max-width: 700px; /* må max være 700px bred */
+    margin: auto; /* auto gør at den står i midten */
+    text-align: center; /* dette gøre at teksten står i midten
+}
+
+/* håndskriften bruges kun til overskrifterne */
+h1, h2 {
+    font-family: "Caveat Brush", cursive;
+    font-weight: normal; /* skriften har ikke fed så den ser mærkelig ud hvis den er bold */
+    font-size: 36px;
+}
+
+/* den store overskrift øverst skal være orange og lidt større */
+h1 {
+    color: #FF642E;
+    font-size: 48px;
+}
+
+/* hvide bokse med en mørk skygge så de ligner klistermærker */
+.sted {
+    display: inline-block; /* så boksene kan stå ved siden af hinanden */
+    width: 240px;
+    margin: 10px; /* luft udenfor boksen */
+    padding: 40px 36px; /* luft indeni */
+    background-color: white;
+    border: 3px solid #2B1D14;
+    border-radius: 20px; /* runde hjørner */
+    box-shadow: 5px 5px 0 #2B1D14; /* skygge 5px til højre og 5px ned, 0 = ikke sløret */
+}
+
+/* stem knapperne */
+button {
+    background-color: #FF642E;
+    border: 2px solid #2B1D14;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-family: "DM Sans", sans-serif; /* knapper tager ikke selv skriften fra body */
+    font-weight: bold;
+}
+
+/* bjælkerne, js bestemmer hvor bred den orange er */
+.resultat-bar {
+    border: 2px solid #2B1D14;
+    border-radius: 10px;
+}
+
+/* den orange del inde i bjælken */
+.resultat-fill {
+    background-color: #FF642E;
+    height: 20px;
+    border-radius: 10px;
+}

@@ -1,0 +1,126 @@
+body {
+  margin: 0; /* fjerner den hvide kant browseren selv laver */
+  font-family: "DM Sans", sans-serif; /* bmo's skrift til al tekst */
+  background-color: #F7F1E5; /* creme baggrund */
+}
+
+/* knapper og søgefelt */
+input, button {
+  font-family: inherit; /* bruger samme skrift som body, det gør de ikke selv */
+  font-size: 15px; /* størrelsen på teksten */
+}
+
+/* alle overskrifter på hjemmesiden */
+h1, h2, h3 {
+  font-family: "Caveat Brush", cursive; /* bmo's håndskrift */
+  font-weight: normal; /* Vi har valgt ikke at gøre den fed ellers ser håndskriften mærkelig ud */
+  color: #FF642E; /* orange farve */
+}
+
+/* navnet på stedet i anmeldelsen */
+h2 {
+  font-size: 38px; /* gør overskriften større */
+}
+
+/* "sådan læser du kortet" og navnene på lagene */
+h3 {
+  font-size: 28px; /* gør overskriften større */
+  margin: 20px 0 8px; /* 20px luft over og 8px under */
+}
+
+/* bruges i javascript til at skjule ting */
+.skjult {
+  display: none; /* gør at elementet ikke bliver vist */
+}
+
+/* toppen af siden */
+header {
+  display: flex; /* logo, titel og klistermærker står på en række */
+  align-items: center; /* alt står i midten op og ned */
+  gap: 14px; /* luft mellem tingene */
+  padding: 10px 24px; /* luft indeni, 10px top/bund og 24px i siderne */
+  background-color: #FF642E; /* orange baggrund */
+  border-bottom: 3px solid #2B1D14; /* mørk streg i bunden */
+}
+
+/* logoet */
+header img {
+  width: 56px; /* bredden på logoet */
+  border: 3px solid #F7F1E5; /* creme ring rundt om */
+  border-radius: 50%; /* gør ringen rund */
+}
+
+/* titlen "Bollemap" */
+header h1 {
+  margin: 0; /* fjerner luften over og under */
+  font-size: 46px; /* størrelsen */
+  color: #2B1D14; /* mørk, ellers kan man ikke se den på det orange */
+}
+
+/* undertitlen */
+header p {
+  margin: 0; /* fjerner luften så den står lige under titlen */
+}
+
+/* boksen med klistermærkerne */
+.fakta {
+  display: flex; /* klistermærkerne står ved siden af hinanden */
+  gap: 12px; /* luft mellem dem */
+  margin-left: auto; /* skubber dem helt ud til højre */
+}
+
+/* klistermærkerne og forklaringen */
+.klistermaerke, .forklaring {
+  padding: 8px 14px; /* luft indeni */
+  background-color: #F7F1E5; /* creme baggrund */
+  border: 2px solid #2B1D14; /* mørk kant */
+  border-radius: 20px; /* runde hjørner */
+  box-shadow: 3px 3px 0 #2B1D14; /* skygge 3px til højre og ned, 0 = ikke sløret */
+}
+
+/* den del af siden under toppen */
+main {
+  display: flex; /* listen og kortet står ved siden af hinanden */
+  height: 87vh; /* 87% af skærmens højde */
+}
+
+/* venstre side med søgning, forklaring og liste */
+#side {
+  width: 320px; /* bredden */
+  padding: 20px; /* luft indeni */
+  overflow-y: auto; /* man kan scrolle hvis listen er for lang */
+  background-color: #F7F1E5; /* creme baggrund */
+}
+
+/* kortet */
+#kort {
+  flex: 1; /* fylder resten af pladsen ved siden af listen */
+}
+
+/* søgefeltet */
+#soeg {
+  width: 90%; /* næsten hele bredden */
+  padding: 10px; /* luft indeni så teksten ikke rører kanten */
+  background-color: #F7F1E5; /* creme baggrund */
+  border: 2px solid #2B1D14; /* mørk kant */
+}
+
+/* hver linje i forklaringen */
+.forklaring p {
+  margin: 6px 0; /* 6px luft over og under hver linje */
+}
+
+/* ikonerne i forklaringen */
+.forklaring img {
+  width: 26px; /* størrelsen på ikonet */
+  vertical-align: middle; /* ikonet står på linje med teksten */
+}
+
+/* stederne i listen */
+button {
+  width: 100%; /* knappen fylder hele bredden */
+  padding: 10px; /* luft indeni */
+  border: none; /* ingen kant */
+  background: none; /* ingen baggrund, så den ligner tekst */
+  text-align: left; /* teksten står til venstre */
+}
