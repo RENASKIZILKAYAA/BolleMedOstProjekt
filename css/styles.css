@@ -28,9 +28,10 @@ body {
 .hero {
     display: flex; /*/slår flexbox til /*/
     flex-direction: column; /*/laver rækkerne ned ad fordi column er valgt/*/
-    justify-content: center; /*/ centrerer børnene lodret (fordi vi bruger coulumn) x/*/
+    justify-content: flex-start; /*/ centrerer børnene lodret (fordi vi bruger coulumn) x/*/
     flex-grow: 1; /* får .hero til at fylde den plads i body, der er tilbage efter headeren */
     align-items: center;   /*/ centrere tingene side til side /*/
+    padding: 6vh;
 }
 
 .menu {
@@ -48,7 +49,7 @@ body {
 
 .site-header {
     display: flex;
-    justify-content: end; /*/skubber alle børn til højre (nav, da, en, button)/*/
+    justify-content: center;
     align-items: center; /*/flugter børnene lodret på midten /*/
     gap: 24px; /*/afstand /*/
     padding: 24px 40px; /*/Placerer menuen lækkert med luft (fået hjælp af ai til at få det til at se præcis ud som jeg ville) /*/
@@ -85,6 +86,7 @@ h1 {
 .hero-logo{
     width: 320px;                     /*/ sætter en størrelse for loget /*/
     mix-blend-mode: multiply;       /*/blender loget ind med resten af hjemmesiden/*/
+    animation: drej 40s linear infinite;
 }
 .search {
     display: flex;
@@ -112,4 +114,198 @@ h1 {
     color: white;
     font-size: 20px;
     cursor: pointer;
+}
+.bon-grid{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.bon-grid img{
+    width: 100%;
+    height: auto;
+
+}
+.resultater{
+    list-style: none; /*/ fjerner list-prikkerne /*/
+    background: white;
+    border-radius: 24px; /*/ runde former /*/
+    padding: 8px;/*/luft fra kant til rækkerne /*/
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+    margin-top: 10px;       /*/ ai hjælp/*/
+    box-shadow: 0 14px 34px rgba(60, 35, 15, 0.12);    /*/ ai hjælp /*/
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+
+}
+.resultater a{
+    text-decoration: none; /*/ grimme link gone /*/
+    color: inherit; /*/får farve fra forælde /*/
+    display: grid; /*/rækkernre bliver til et gitter /*/
+    padding: 12px 18px; /*/luft foroven først også forneden /*/
+    border-radius: 16px; /*/runde former  /*/
+    grid-template-columns: 1fr auto; /*/lave den ene side af gitteret større end den anden. /*/
+    align-items: center;
+    transition: background 0.2s;    /*/ stilet interaktivitet /*/
+}
+.resultater a:hover{
+    background: #FBE9DC;    /*/ ai forslået farve /*/
+}
+.resultater b{
+    grid-column: 2;  /*/generelt fået ai til at hjælpe med at placere ting og style det præcis som vi ville have det skulle se ud. /*/
+    grid-row: 1/span 2;
+    color: var(--orange);
+}
+.resultater small{
+    color: var(--tekst-lys);
+    font-size: 13px;
+}
+.resultater:empty{
+    display: none;
+}
+.resultater li:last-child a {         /*/ vi rammer den sidste i rækken. /*/
+    color: var(--orange);
+    font-weight: 700;
+    text-align: center;
+
+}
+.search-wrap{
+    width: 100%;          /*/ sørger for vores search bar er locked når der bliver søgt/*/
+    max-width: 600px;      /*/ /*/
+    position: relative;
+}
+.bon-grid a{
+    position: relative;
+    display: block;
+    text-decoration: none;
+}
+.bon-grid a:hover .lag{
+    opacity: 1;
+}
+.lag {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+.bon-grid a:hover img {
+    filter: brightness(0.55);
+    drop-shadow(0 16px 22px rgba(60, 35, 15, 0.35))
+}
+
+/* AI */
+.fact {
+    position: absolute;
+    left: 150px;
+    top: 180px;
+    width: 290px;
+    background: white;
+    border: none;
+    border-radius: 22px 22px 0 0;
+    padding: 22px 22px 20px;
+    transform: rotate(-3deg);
+    box-shadow: 0 14px 30px rgba(60, 35, 15, 0.12);
+    color: var(--tekst);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+.fact:hover {
+    transform: rotate(-1deg) translateY(-4px);
+    box-shadow: 0 20px 38px rgba(60, 35, 15, 0.18);
+}
+.fact::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -9px;
+    height: 10px;
+    background: radial-gradient(circle at 8px 0, white 7px, transparent 7.5px) 0 0 / 16px 10px repeat-x;
+}
+.fact span {
+    display: block;
+}
+.fact .stamp {
+    position: absolute;
+    right: -22px;
+    top: -26px;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    border: 3px solid var(--orange);
+    background: white;
+    color: var(--orange);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(12deg);
+    font-weight: 700;
+    line-height: 1;
+}
+.fact .stamp b { font-size: 26px; }
+.fact .stamp small { font-size: 8.5px; letter-spacing: 0.1em; margin-top: 2px; }
+.fact .eye {
+    display: inline-block;
+    background: #FBE9DC;
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 99px;
+}
+.fact .fact-titel {
+    font-family: Caveat, cursive;
+    font-weight: 700;
+    font-size: 27px;
+    line-height: 1.05;
+    margin: 12px 0 8px;
+}
+.fact .fact-tekst {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #5d5248;
+}
+.fact .fact-foot {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--tekst);
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 13.5px;
+}
+
+
+@media (max-width: 1100px) {
+    .fact {
+        position: static;
+        transform: none;
+        order: 10;
+        margin-top: 48px;
+    }
+    .fact:hover {
+        transform: translateY(-4px);
+    }
+}
+@keyframes drej {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-logo { animation: none; }
 }

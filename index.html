@@ -1,59 +1,70 @@
-<!DOCTYPE html>
-<html lang="da">
-<head>
+    <!DOCTYPE html>
+    <html lang="da">
+    <head>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-          rel="stylesheet">
-
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <link rel="stylesheet" href="css/styles.css">
-        <script src="js/index.js" defer></script>  <!-- defer lader html læses først. js kører efter brugt ai til det -->
-        <title>Bolle med ost</title>
-
-</head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+              rel="stylesheet">
+        <script src="funfact.js" defer></script>
 
 
-<body>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <link rel="stylesheet" href="css/styles.css">
+            <script src="js/index.js" defer></script>  <!-- defer lader html læses først. js kører efter brugt ai til det -->
+            <title>Bolle med ost</title>
 
-<header class="site-header">
-    <nav>
-
-        <ul class="menu">
-            <li><a href="#">Hjem</a></li>
-            <li><a href="#">Anmeldelser</a></li>
-            <li><a href="#">Bollekompasset</a></li>
-            <li><a href="#">Bollebasen</a></li>
-            <li><a href="#">Fremtiden</a></li>
-
-        </ul>
-    </nav>
-    <div class="lang">
-        <button class="slide-button aktiv">DA</button>
-        <button class="slide-button ">EN</button>
-    </div>
-    <button class="pill">Rate en bolle</button>
-</header>
-
-<section class="hero">
-
-    <img class="hero-logo" src="img/logo_2.png" alt="Bolle med Ost">
-    <h1 class="text-center">Find din næste bolle</h1>
-    <form class="search">  <!-- her arbejder vi på en søge funktion -->
-    <input type="search"
-           placeholder="Søg på et sted, bydel, ost, pris, bedst eller dårligst"
-           aria-label="Søg efter boller"> <!-- Felt man kan søge i, placeholder giver en forslået tekst, arialabel er til skærmoplæsning -->
-        <button type="submit">→</button>
-    </form>
-    <ul class="resultater"></ul>
+    </head>
 
 
+    <body>
+
+    <header class="site-header">
+        <nav>
+
+            <ul class="menu">
+                <li><a href="index.html">Hjem</a></li>
+                <li><a href="#">Anmeldelser</a></li>
+                <li><a href="#">Bollekompasset</a></li>
+                <li><a href="bollebasen.html">Bollebasen</a></li>
+                <li><a href="#">Fremtiden</a></li>
+
+            </ul>
+        </nav>
+        <div class="lang">
+            <button class="slide-button aktiv">DA</button>
+            <button class="slide-button ">EN</button>
+              </div>
+
+          </header>
+
+          <section class="hero">
+
+              <button class="fact" id="factCard">
+                  <span class="stamp"><b>?</b><small>FUN FACT</small></span>
+                  <span class="eye">Det vidste du ikke</span>
+                  <span class="fact-titel" id="factTitle"></span>
+                  <span class="fact-tekst" id="factText"></span>
+                  <span class="fact-foot">Næste fact →</span>
+              </button>
+
+              <img class="hero-logo" src="img/logo_2.png" alt="Bolle med Ost">
+              <h1 class="text-center">Find din næste bolle</h1>
+              <div class="search-wrap">
+              <form class="search" action="bollebasen.html">  <!-- her arbejder vi på en søge funktion -->
+        <input type="search" name="search" autocomplete="off"
+               placeholder="Søg på et sted, bydel, ost, pris, bedst eller dårligst"
+               aria-label="Søg efter boller"> <!-- Felt man kan søge i, placeholder giver en forslået tekst, arialabel er til skærmoplæsning -->
+            <button type="submit">→</button>
+        </form>
+        <ul class="resultater"></ul>
+        </div>
 
 
-</section>
 
-</body>
-</html>
+
+    </section>
+
+    </body>
+    </html>
