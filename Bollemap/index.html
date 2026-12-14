@@ -11,23 +11,37 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=DM+Sans:wght@400;700&display=swap">
   <!-- vores egen css -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
 
-  <!-- toppen med logo, titel og tal -->
-  <header>
-    <img src="logo.png" alt="Bolle med Ost logo">
-    <div>
-      <h1>Bollemap</h1>
-      <p>Vi har spist os igennem byen, så du ikke behøver</p>
-    </div>
-    <!-- lidt fakta om bmo's anmeldelser -->
-    <div class="fakta">
-      <p class="klistermaerke">108 boller smagt</p>
-      <p class="klistermaerke">29 fik 5 eller mere</p>
-      <p class="klistermaerke">Bedst: Juno the Bakery 5,7</p>
-    </div>
-  </header>
+<!-- fælles menu (samme på alle sider) vi har lagt menuen ind som en <div> i en lidt grimmere
+nødløsning da renas allerede havde kodet siden og brugt header. -->
+<div class="site-header">
+  <nav>
+    <ul class="menu">
+      <li><a href="../index.html">Hjem</a></li>
+      <li><a href="../afstemning/afstemning.html">Afstemning</a></li>
+      <li><a href="index.html">Bollemap</a></li>
+      <li><a href="../Bollebasen/bollebasen.html">Bollebasen</a></li>
+      <li><a href="../Infobolle/infobolle.html">Infobolle</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- toppen med logo, titel og tal (Renas egen) -->
+<header>
+  <img src="../img/logo.png" alt="Bolle med Ost logo">
+  <div>
+    <h1>Bollemap</h1>
+    <p>Vi har spist os igennem byen, så du ikke behøver</p>
+  </div>
+  <div class="fakta">
+    <p class="klistermaerke">108 boller smagt</p>
+    <p class="klistermaerke">29 fik 5 eller mere</p>
+    <p class="klistermaerke">Bedst: Juno the Bakery 5,7</p>
+  </div>
+</header>
 
   <main>
     <!-- venstre side med søgning, forklaring og liste -->
