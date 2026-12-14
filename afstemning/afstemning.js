@@ -17,7 +17,7 @@ const overskrift2 = sted2.querySelector("h2");
 
 // Her henter
 const afstemningContainer = document.querySelector(".afstemning-container");
-const resultatContainer = document.querySelector(".resultater");
+const resultatContainer = document.querySelector(".afstemning-resultater");
 
 // Her henter vi dataren fra vores backend. Vi har brugt AI til at hjælpe os med cookies delen af koden
 
@@ -97,6 +97,8 @@ fetch("http://localhost:3000/api/afstemning",{
 
                             resultat1.textContent = procent1;
                             resultat2.textContent = procent2;
+                            document.getElementById("bar1").style.width = procent1 + "%";
+                            document.getElementById("bar2").style.width = procent2 + "%";
 
                             resultatContainer.hidden = false;
                             afstemningContainer.hidden = true;
