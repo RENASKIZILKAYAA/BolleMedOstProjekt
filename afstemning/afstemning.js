@@ -75,7 +75,7 @@ fetch("http://localhost:3000/api/afstemning",{
             // Henter den nyeste afstemning fra backend, gemmer afstemningens ID og viser de to steder i HTML.
 
         });
-        // HER KOMMER KODEN TIL AT V:RE
+        //
         fetch(`http://localhost:3000/api/harJegStemt/${pollId}`,
             {credentials: "include"})
             .then(response => response.json())
