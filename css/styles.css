@@ -312,3 +312,35 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
     .hero-logo { animation: none; }
 }
+
+/* ===== Telefon i grove træk -- AI LØSNING ===== */
+@media (max-width: 700px) {
+    * {
+        max-width: 100%;          /* intet må blive bredere end skærmen */
+        box-sizing: border-box;   /* padding tæller med i bredden */
+    }
+    .menu {
+        flex-wrap: wrap;          /* menuen hopper ned på en ny linje */
+        justify-content: center;
+        padding: 0;
+        gap: 6px 12px;
+    }
+    .fact {
+        position: relative;       /* "FUN FACT"-stemplet bliver på kortet */
+        left: auto;
+        top: auto;
+    }
+    .bon-grid {
+        grid-template-columns: 1fr;   /* ét bonkort ad gangen */
+        padding: 0 16px;
+    }
+    main {
+        flex-direction: column;   /* Bollemap: listen over kortet */
+        height: auto;
+    }
+    #side { width: auto; max-height: 45vh; }
+    #kort { flex: none; height: 60vh; }
+    header { flex-wrap: wrap; }   /* Bollemap-toppen */
+    .fakta { margin-left: 0; flex-wrap: wrap; }
+    .sted { display: block; width: auto; margin: 16px auto; }   /* afstemning */
+}
