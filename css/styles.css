@@ -5,6 +5,9 @@
     --tekst-lys: #7A7267; /* menulinks, dæmpet tekst */
     --sand: #E2D8CC; /* kanter og DA/EN-pillen */
 }
+a {
+    text-decoration: none;
+}
 
 body {
     background-color: var(--creme); /*/baggrunds farve /*/
